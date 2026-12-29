@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Приглашение на свидание</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="У меня к тебе вопрос 💐">
+<meta property="og:description" content="Открой, это важно">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:dark;
+  --night:#1a1030; --plum:#38163f; --wine:#7a284f;
+  --ivory:#fff4ec; --blush:#ffc9d2; --rose:#ff7593; --gold:#f2cb85; --leaf:#6d9b7a; --ink:#2a0c22;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--night)}
+body{
+  margin:0;height:100%;color:var(--ivory);
+  font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:1.25rem;
+  background:var(--night);
+}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 65% at 50% 105%,var(--wine),transparent 72%),linear-gradient(var(--night),var(--plum))}
+#garden{position:fixed;left:0;bottom:0;width:100%;z-index:1;pointer-events:none}
+#fall{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+main{position:relative;z-index:2;height:100%}
+section{
+  min-height:100%;display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:24px 20px 180px;
+}
+section>:first-child{margin-top:auto}
+section>:last-child{margin-bottom:auto}
+section[hidden]{display:none}
+section{transition:opacity .45s ease,transform .45s ease}
+section.leaving{opacity:0;transform:scale(.94)}
+h1{font-family:'Marck Script',cursive;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+#ask h1{font-size:clamp(2.7rem,11.5vw,5rem);max-width:11em}
+#ask p{margin:.8em 0 0;color:var(--blush);font-size:1.35rem}
+#emblem{width:132px;height:132px;overflow:visible;margin-bottom:12px;flex:none}
+
+.row{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.btn{
+  font-family:inherit;font-weight:700;font-size:1.4rem;line-height:1.2;
+  min-height:54px;min-width:130px;padding:10px 30px;border-radius:999px;cursor:pointer;
+  border:1.5px solid var(--blush);background:var(--night);color:var(--ivory);
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+  touch-action:manipulation;
+}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.btn.yes{background:var(--rose);border-color:var(--rose);color:var(--ink);box-shadow:0 0 32px rgba(255,117,147,.55)}
+#yes{animation:beat 1.6s ease-in-out infinite;transition:scale .3s}
+@keyframes beat{0%,28%,100%{transform:scale(1)}14%{transform:scale(1.07)}}
+.btn.running{position:fixed;z-index:6;white-space:nowrap;transition:left .28s cubic-bezier(.2,1.4,.4,1),top .28s cubic-bezier(.2,1.4,.4,1)}
+
+#date h1{font-size:clamp(2.5rem,10vw,4.2rem);outline:none}
+#date .lead{margin:.3em 0 0;color:var(--blush)}
+.arch{
+  width:min(350px,100%);margin-top:28px;padding:54px 22px 26px;
+  border:1.5px solid var(--gold);border-radius:175px 175px 20px 20px;
+  outline:1px solid rgba(242,203,133,.4);outline-offset:7px;
+  background:rgba(26,16,48,.82);
+}
+.place{font-family:'Marck Script',cursive;font-size:2.5rem;line-height:1.1;color:var(--gold);margin:0}
+.meaning{margin:6px 0 0;color:var(--blush);font-size:1.1rem}
+.day{margin:22px 0 0;font-size:1.4rem}
+.time{margin:0;font-size:4.6rem;font-weight:700;line-height:1.05;font-variant-numeric:lining-nums}
+.addr{margin:14px 0 0;font-size:1.15rem;line-height:1.35}
+.count{margin-top:30px}
+.count p{margin:0 0 6px;color:var(--blush)}
+#timer{display:flex;gap:18px;justify-content:center;min-height:62px;align-items:center}
+#timer div{min-width:52px;display:flex;flex-direction:column;line-height:1.1}
+#timer b{font-size:2.2rem;font-variant-numeric:lining-nums tabular-nums}
+#timer span{font-size:1rem;color:var(--blush)}
+#date .row{margin-top:24px}
+.smile{margin:26px 0 0;font-family:'Marck Script',cursive;font-size:1.6rem}
+
+.rise{animation:rise .7s cubic-bezier(.2,.9,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+.stem{fill:none;stroke:var(--leaf);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:grow 1.3s ease-out forwards}
+@keyframes grow{to{stroke-dashoffset:0}}
+.bloom,.leaf{transform-origin:0 0;animation:bloom .9s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes bloom{from{transform:scale(0) rotate(-70deg)}to{transform:scale(1) rotate(0)}}
+.sway{animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+
+@media (max-height:640px){
+  #emblem{width:92px;height:92px}
+  #ask{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .stem{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<svg id="garden" aria-hidden="true"></svg>
+<canvas id="fall" aria-hidden="true"></canvas>
+
+<main>
+  <section id="ask">
+    <svg id="emblem" viewBox="-70 -70 140 140" aria-hidden="true"></svg>
+    <h1>Ғазиза жаным менің, пойдёшь со мной на свидание?</h1>
+    <p>Отвечай сердцем</p>
+    <div class="row">
+      <button type="button" class="btn yes" id="yes">Да</button>
+      <button type="button" class="btn" id="no">Нет</button>
+    </div>
+  </section>
+
+  <section id="date" hidden>
+    <h1 class="rise" tabindex="-1">Ура! У нас свидание</h1>
+    <p class="lead rise" style="animation-delay:.15s">Буду очень тебя ждать</p>
+    <div class="arch rise" style="animation-delay:.35s">
+      <h2 class="place">Villa Dei Fiori</h2>
+      <p class="meaning">по-итальянски «вилла цветов»</p>
+      <p class="day">среда, 30 декабря</p>
+      <p class="time">19:00</p>
+      <p class="addr">Астана, ул. Шамши Калдаякова, 1Б</p>
+    </div>
+    <div class="count rise" style="animation-delay:.55s">
+      <p>До нашей встречи</p>
+      <div id="timer"></div>
+    </div>
+    <div class="row rise" style="animation-delay:.7s">
+      <a class="btn yes" id="wa" target="_blank" rel="noopener">Отправить мне «Да»</a>
+      <a class="btn" href="https://2gis.kz/astana/firm/70000001113531902" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+    </div>
+    <p class="smile rise" style="animation-delay:.85s">С тебя только улыбка</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rnd = function(a,b){ return a + Math.random()*(b-a); };
+  var pick = function(a){ return a[Math.floor(Math.random()*a.length)]; };
+  var COLORS = ['#ff7593','#ffc9d2','#e8527a','#fff4ec','#c98bd0'];
+
+  /* ---------- цветы ---------- */
+  function flower(x,y,r,color,delay){
+    var p = '';
+    for(var i=0;i<6;i++) p += '<ellipse cx="0" cy="'+(-r*.6)+'" rx="'+(r*.42)+'" ry="'+(r*.6)+'" fill="'+color+'" transform="rotate('+(i*60)+')"/>';
+    for(var j=0;j<6;j++) p += '<ellipse cx="0" cy="'+(-r*.36)+'" rx="'+(r*.24)+'" ry="'+(r*.36)+'" fill="#fff4ec" opacity=".45" transform="rotate('+(j*60+30)+')"/>';
+    p += '<circle r="'+(r*.24)+'" fill="#f2cb85"/>';
+    return '<g transform="translate('+x+','+y+')"><g class="bloom" style="animation-delay:'+delay+'s">'+p+'</g></g>';
+  }
+
+  document.getElementById('emblem').innerHTML =
+    flower(-34,22,28,'#c98bd0',.35) + flower(36,18,30,'#ffc9d2',.55) + flower(0,-8,46,'#ff7593',.1);
+
+  var garden = document.getElementById('garden');
+  function plant(count, W, H, baseDelay){
+    var out = '';
+    for(var i=0;i<count;i++){
+      var x = (i+.5)*W/count + rnd(-14,14);
+      var y = rnd(H*.2, H*.82);
+      var x0 = x + rnd(-26,26);
+      var cx = x0 + rnd(-30,30), cy = (H+y)/2;
+      var d = baseDelay + rnd(0,1.4);
+      var lx = .25*x0 + .5*cx + .25*x, ly = .25*H + .5*cy + .25*y;
+      var side = Math.random()<.5 ? -1 : 1;
+      out += '<g class="sway" style="transform-origin:'+x0+'px '+H+'px;animation-delay:'+(-rnd(0,5))+'s">'
+        + '<path class="stem" pathLength="1" style="animation-delay:'+d+'s" d="M'+x0+' '+H+' Q'+cx+' '+cy+' '+x+' '+y+'"/>'
+        + '<g transform="translate('+lx+','+ly+') rotate('+(side*55)+')"><g class="leaf" style="animation-delay:'+(d+.6)+'s"><ellipse cy="-10" rx="5" ry="11" fill="#6d9b7a"/></g></g>'
+        + flower(x, y, rnd(11,23), pick(COLORS), d+1)
+        + '</g>';
+    }
+    return out;
+  }
+  var accepted = false, gw = 0;
+  function drawGarden(){
+    var W = window.innerWidth, H = Math.round(Math.min(210, window.innerHeight*.24));
+    gw = W;
+    garden.setAttribute('viewBox','0 0 '+W+' '+H);
+    garden.style.height = H+'px';
+    var n = Math.max(7, Math.round(W/52));
+    garden.innerHTML = plant(n,W,H,.2) + (accepted ? plant(n,W,H,.3) : '');
+  }
+  drawGarden();
+
+  /* ---------- снег и лепестки ---------- */
+  var cv = document.getElementById('fall'), ctx = cv.getContext('2d');
+  var bits = [];
+  function size(){
+    var dpr = Math.min(window.devicePixelRatio||1, 2);
+    cv.width = window.innerWidth*dpr; cv.height = window.innerHeight*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  size();
+  window.addEventListener('resize', function(){ size(); if(window.innerWidth!==gw) drawGarden(); });
+
+  function snow(){
+    return {petal:false,x:rnd(0,window.innerWidth),y:rnd(-window.innerHeight,window.innerHeight),
+      r:rnd(1,3),vx:0,vy:rnd(18,45),ph:rnd(0,6.3),a:rnd(.35,.85),loop:true};
+  }
+  function petal(x,y,vx,vy,loop){
+    return {petal:true,x:x,y:y,r:rnd(6,12),vx:vx,vy:vy,ph:rnd(0,6.3),a:rnd(.7,1),
+      rot:rnd(0,6.3),spin:rnd(-2,2),c:pick(COLORS),loop:loop};
+  }
+  if(!calm) for(var s=0;s<70;s++) bits.push(snow());
+
+  var last = performance.now();
+  function frame(t){
+    var dt = Math.min((t-last)/1000, .05); last = t;
+    var W = window.innerWidth, H = window.innerHeight;
+    ctx.clearRect(0,0,W,H);
+    for(var i=bits.length-1;i>=0;i--){
+      var b = bits[i];
+      b.ph += dt*1.5;
+      if(b.petal && !b.loop){ b.vx *= (1-1.6*dt); b.vy = b.vy*(1-1.6*dt) + 260*dt; }
+      b.x += (b.vx + Math.sin(b.ph)*16)*dt;
+      b.y += b.vy*dt;
+      if(b.y > H+20){
+        if(b.loop){ b.y = -20; b.x = rnd(0,W); } else { bits.splice(i,1); continue; }
+      }
+      ctx.globalAlpha = b.a;
+      if(b.petal){
+        b.rot += b.spin*dt;
+        ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(b.rot);
+        ctx.scale(1, .55 + .45*Math.abs(Math.cos(b.ph)));
+        ctx.fillStyle = b.c; ctx.beginPath(); ctx.moveTo(0,-b.r);
+        ctx.bezierCurveTo(b.r,-b.r*.6, b.r*.7,b.r*.8, 0,b.r);
+        ctx.bezierCurveTo(-b.r*.7,b.r*.8, -b.r,-b.r*.6, 0,-b.r);
+        ctx.fill(); ctx.restore();
+      } else {
+        ctx.fillStyle = '#fff4ec'; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,6.3); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* снег превращается в лепестки */
+  function celebrate(x,y){
+    if(calm) return;
+    bits = [];
+    for(var i=0;i<150;i++){
+      var a = rnd(0,6.283), v = rnd(120,720);
+      bits.push(petal(x,y,Math.cos(a)*v,Math.sin(a)*v-220,false));
+    }
+    for(var j=0;j<34;j++) bits.push(petal(rnd(0,window.innerWidth),rnd(-window.innerHeight,0),0,rnd(30,65),true));
+  }
+
+  /* ---------- кнопки ---------- */
+  var yes = document.getElementById('yes'), no = document.getElementById('no');
+  var teases = ['Ты уверена?','Точно-точно?','Подумай ещё','Не поймаешь','Ну пожалуйста'];
+  var tries = 0, lastMove = 0, gap = null, gaveUp = false;
+
+  function dodge(){
+    var now = performance.now();
+    if(now - lastMove < 300) return;
+    lastMove = now;
+    if(tries >= teases.length){ surrender(); return; }
+    var r = no.getBoundingClientRect();
+    no.textContent = teases[tries++];
+    if(!gap){
+      gap = document.createElement('span');
+      gap.style.cssText = 'display:inline-block;width:'+r.width+'px;height:'+r.height+'px';
+      no.parentNode.insertBefore(gap, no);
+      no.style.left = r.left+'px'; no.style.top = r.top+'px';
+      no.classList.add('running');
+      document.body.appendChild(no);
+      no.offsetWidth;
+    }
+    yes.style.scale = 1 + tries*.08;
+    var w = no.offsetWidth, h = no.offsetHeight, y = yes.getBoundingClientRect(), x, top;
+    for(var k=0;k<40;k++){
+      x = rnd(16, Math.max(17, window.innerWidth-w-16));
+      top = rnd(60, Math.max(61, window.innerHeight-h-60));
+      var clear = [y, document.querySelector('#ask h1').getBoundingClientRect()].every(function(b){
+        return x+w < b.left-16 || x > b.right+16 || top+h < b.top-16 || top > b.bottom+16;
+      });
+      if(clear) break;
+    }
+    no.style.left = x+'px'; no.style.top = top+'px';
+  }
+  function surrender(){
+    gaveUp = true;
+    no.classList.remove('running'); no.classList.add('yes');
+    no.style.left = no.style.top = '';
+    no.textContent = 'Ладно, да';
+    gap.replaceWith(no);
+  }
+  no.addEventListener('pointerenter', function(e){ if(e.pointerType==='mouse' && !gaveUp) dodge(); });
+  no.addEventListener('click', function(){ if(gaveUp) accept(no); else dodge(); });
+  yes.addEventListener('click', function(){ accept(yes); });
+
+  function accept(btn){
+    if(accepted) return;
+    accepted = true;
+    var r = btn.getBoundingClientRect();
+    celebrate(r.left+r.width/2, r.top+r.height/2);
+    if(no.classList.contains('running')) no.remove();
+    var ask = document.getElementById('ask'), date = document.getElementById('date');
+    ask.classList.add('leaving');
+    setTimeout(function(){
+      ask.hidden = true; date.hidden = false;
+      window.scrollTo(0,0);
+      date.querySelector('h1').focus({preventScroll:true});
+      drawGarden(); tick(); setInterval(tick,1000);
+    }, calm ? 0 : 450);
+  }
+
+  /* ---------- отсчёт и ответ ---------- */
+  var target = Date.parse('2026-12-30T19:00:00+05:00');
+  var timer = document.getElementById('timer');
+  function tick(){
+    var s = Math.floor((target - Date.now())/1000);
+    if(s <= 0){ timer.textContent = s > -10800 ? 'Пора! Я уже жду тебя' : 'Это был наш вечер'; return; }
+    var parts = [[Math.floor(s/86400),'дн'],[Math.floor(s%86400/3600),'ч'],[Math.floor(s%3600/60),'мин'],[s%60,'сек']];
+    if(!parts[0][0]) parts.shift();
+    timer.innerHTML = parts.map(function(p){ return '<div><b>'+p[0]+'</b><span>'+p[1]+'</span></div>'; }).join('');
+  }
+  document.getElementById('wa').href = 'https://wa.me/?text=' +
+    encodeURIComponent('Да! Пойду с тобой на свидание 💐 30 декабря в 19:00, Villa Dei Fiori');
+})();
+</script>
+</body>
+</html>
