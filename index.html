@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Приглашение на свидание</title>
+<title>Кездесуге шақыру</title>
 <meta name="robots" content="noindex">
 <meta property="og:title" content="У меня к тебе вопрос 💐">
 <meta property="og:description" content="Открой, это важно">
@@ -108,33 +108,33 @@ h1{font-family:'Marck Script',cursive;font-weight:400;line-height:1.12;margin:0;
 <main>
   <section id="ask">
     <svg id="emblem" viewBox="-70 -70 140 140" aria-hidden="true"></svg>
-    <h1>Ғазиза жаным менің, жүрегім, пойдёшь со мной на свидание?</h1>
-    <p>Отвечай сердцем</p>
+    <h1>Ғазиза жаным менің, жүрегім, менімен бірге кездесуге барасың ба?</h1>
+    <p>Жүрекпен жауап бергейсің</p>
     <div class="row">
-      <button type="button" class="btn yes" id="yes">Да</button>
-      <button type="button" class="btn" id="no">Нет</button>
+      <button type="button" class="btn yes" id="yes">Ия</button>
+      <button type="button" class="btn" id="no">Жоқ</button>
     </div>
   </section>
 
   <section id="date" hidden>
-    <h1 class="rise" tabindex="-1">Ура! У нас свидание</h1>
-    <p class="lead rise" style="animation-delay:.15s">Буду очень тебя ждать</p>
+    <h1 class="rise" tabindex="-1">Ура! Бізде свидание</h1>
+    <p class="lead rise" style="animation-delay:.15s">Сені күтем</p>
     <div class="arch rise" style="animation-delay:.35s">
       <h2 class="place">Villa Dei Fiori</h2>
-      <p class="meaning">по-итальянски «вилла цветов»</p>
-      <p class="day">среда, 30 декабря</p>
+      <p class="meaning">по-итальянски «гүлдер вилласы»</p>
+      <p class="day">сәрсенбі, 30 желтоқсан</p>
       <p class="time">19:00</p>
-      <p class="addr">Астана, ул. Шамши Калдаякова, 1Б</p>
+      <p class="addr">Астана, Шамши Калдаякова, 1Б</p>
     </div>
     <div class="count rise" style="animation-delay:.55s">
-      <p>До нашей встречи</p>
+      <p>Кездесуге дейін</p>
       <div id="timer"></div>
     </div>
     <div class="row rise" style="animation-delay:.7s">
-      <a class="btn yes" id="tg" href="https://t.me/Saaanzhiiik" target="_blank" rel="noopener">Отправить мне «Да»</a>
-      <a class="btn" href="https://2gis.kz/astana/firm/70000001113531902" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+      <a class="btn yes" id="tg" href="https://t.me/Saaanzhiiik" target="_blank" rel="noopener">«Иә» деп жауап беру</a>
+      <a class="btn" href="https://2gis.kz/astana/firm/70000001113531902" target="_blank" rel="noopener">2ГИС-те ашу</a>
     </div>
-    <p class="smile rise" style="animation-delay:.85s">С тебя только улыбка и алдыңғы жолғы көйлек</p>
+    <p class="smile rise" style="animation-delay:.85s">Сенен тек жақсы көңіл күй и алдыңғы жолғы көйлек</p>
   </section>
 </main>
 
@@ -253,7 +253,7 @@ h1{font-family:'Marck Script',cursive;font-weight:400;line-height:1.12;margin:0;
 
   /* ---------- кнопки ---------- */
   var yes = document.getElementById('yes'), no = document.getElementById('no');
-  var teases = ['Ты уверена?','Точно-точно?','Подумай ещё','Не поймаешь','Ну пожалуйста'];
+  var teases = ['Сенімдісі бе?','Точно-точно?','Тағыда ойлан','Ұстай алмайсың','Ну пожалуйста'];
   var tries = 0, lastMove = 0, gap = null, gaveUp = false;
 
   function dodge(){
@@ -316,13 +316,13 @@ h1{font-family:'Marck Script',cursive;font-weight:400;line-height:1.12;margin:0;
   var timer = document.getElementById('timer');
   function tick(){
     var s = Math.floor((target - Date.now())/1000);
-    if(s <= 0){ timer.textContent = s > -10800 ? 'Пора! Я уже жду тебя' : 'Это был наш вечер'; return; }
+    if(s <= 0){ timer.textContent = s > -10800 ? 'Сені күтемін' : 'Бүл біздің кездесуіміз болды'; return; }
     var parts = [[Math.floor(s/86400),'дн'],[Math.floor(s%86400/3600),'ч'],[Math.floor(s%3600/60),'мин'],[s%60,'сек']];
     if(!parts[0][0]) parts.shift();
     timer.innerHTML = parts.map(function(p){ return '<div><b>'+p[0]+'</b><span>'+p[1]+'</span></div>'; }).join('');
   }
   document.getElementById('tg').href = 'https://t.me/Saaanzhiiik?text=' +
-    encodeURIComponent('Да! Пойду с тобой на свидание 💐 30 декабря в 19:00, Villa Dei Fiori');
+    encodeURIComponent('Иә! Сенімен кездесуге барамын 💐 30 желтоқсан 19:00, Villa Dei Fiori');
 })();
 </script>
 </body>
