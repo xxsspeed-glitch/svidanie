@@ -108,7 +108,7 @@ h1{font-family:'Marck Script',cursive;font-weight:400;line-height:1.12;margin:0;
 <main>
   <section id="ask">
     <svg id="emblem" viewBox="-70 -70 140 140" aria-hidden="true"></svg>
-    <h1>Ғазиза жаным менің, пойдёшь со мной на свидание?</h1>
+    <h1>Ғазиза жаным менің, жүрегім, пойдёшь со мной на свидание?</h1>
     <p>Отвечай сердцем</p>
     <div class="row">
       <button type="button" class="btn yes" id="yes">Да</button>
@@ -131,10 +131,10 @@ h1{font-family:'Marck Script',cursive;font-weight:400;line-height:1.12;margin:0;
       <div id="timer"></div>
     </div>
     <div class="row rise" style="animation-delay:.7s">
-      <a class="btn yes" id="wa" target="_blank" rel="noopener">Отправить мне «Да»</a>
+      <a class="btn yes" id="tg" href="https://t.me/Saaanzhiiik" target="_blank" rel="noopener">Отправить мне «Да»</a>
       <a class="btn" href="https://2gis.kz/astana/firm/70000001113531902" target="_blank" rel="noopener">Открыть в 2ГИС</a>
     </div>
-    <p class="smile rise" style="animation-delay:.85s">С тебя только улыбка</p>
+    <p class="smile rise" style="animation-delay:.85s">С тебя только улыбка и алдыңғы жолғы көйлек</p>
   </section>
 </main>
 
@@ -321,7 +321,7 @@ h1{font-family:'Marck Script',cursive;font-weight:400;line-height:1.12;margin:0;
     if(!parts[0][0]) parts.shift();
     timer.innerHTML = parts.map(function(p){ return '<div><b>'+p[0]+'</b><span>'+p[1]+'</span></div>'; }).join('');
   }
-  document.getElementById('wa').href = 'https://wa.me/?text=' +
+  document.getElementById('tg').href = 'https://t.me/Saaanzhiiik?text=' +
     encodeURIComponent('Да! Пойду с тобой на свидание 💐 30 декабря в 19:00, Villa Dei Fiori');
 })();
 </script>
